@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТАЙМСКИП — Комики обсуждают тайтл | Афиша тура</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        ts: {
+                            bg: '#0a0a0c',
+                            card: '#121216',
+                            border: '#26262e',
+                            orange: '#ff5500',
+                            orangeLight: '#ff7700',
+                            gold: '#facc15',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 24s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { filter: 'drop-shadow(0 0 12px rgba(255, 85, 0, 0.55))' },
+                            '50%': { filter: 'drop-shadow(0 0 26px rgba(255, 119, 0, 0.85))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Тёмная гранж/манга-эстетика фона */
+        body {
+            background-color: #0a0a0c;
+            color: #f4f4f5;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(255, 85, 0, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 75%, rgba(250, 204, 21, 0.08) 0%, transparent 40%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+        }
+
+        /* Стилизованный текстовый логотип «ТАЙМСКИП» */
+        .logo-timeskip {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            transform: skewX(-10deg);
+            background: linear-gradient(180deg, #ff7700 0%, #ff5500 65%, #cc3700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 3px 0px #000000) drop-shadow(0 0 12px rgba(255, 85, 0, 0.45));
+        }
+
+        /* Манга-карточки */
+        .manga-card {
+            position: relative;
+            border: 2px solid #26262e;
+            box-shadow: 6px 6px 0px #000000;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .manga-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 9px 9px 0px #ff5500;
+            border-color: #ff5500;
+        }
+
+        /* Лёгкий фон в стиле постеров Wanted */
+        .wanted-border {
+            background-image:
+                linear-gradient(to right, rgba(250, 204, 21, 0.12) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(250, 204, 21, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Халфтон (манга-точки) */
+        .halftone {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+            background-size: 11px 11px;
+        }
+
+        /* Спидлайны */
+        .speed-lines {
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(255, 85, 0, 0.055) 0deg 2deg,
+                transparent 2deg 13deg
+            );
+        }
+
+        /* Стилизация вырезанных фото ведущих */
+        .host-photo {
+            filter: contrast(1.08) saturate(1.08) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.9));
+        }
+        .host-photo-left {
+            filter: contrast(1.1) saturate(1.05) drop-shadow(-4px 0 0 rgba(255, 85, 0, 0.55)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.92));
+        }
+        .host-photo-right {
+            filter: contrast(1.1) saturate(1.05) drop-shadow(4px 0 0 rgba(250, 204, 21, 0.55)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.92));
+        }
+
+        /* Скрытие скроллбара для фильтров */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased selection:bg-ts-orange selection:text-white overflow-x-hidden">
+
+    <!-- ======================== ШАПКА ======================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0c]/88 backdrop-blur-md border-b border-ts-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+                <span class="logo-timeskip text-3xl sm:text-4xl leading-none select-none">Таймскип</span>
+                <span class="hidden sm:inline-block h-6 w-[2px] bg-ts-border"></span>
+                <span class="hidden sm:inline-block text-[11px] font-bold tracking-[0.22em] text-ts-gold uppercase">Live Anime Show</span>
+            </a>
+
+            <!-- Кнопки в шапке -->
+            <div class="flex items-center gap-3">
+                <a href="https://t.me/timeskipkz" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 bg-[#161b22] hover:bg-[#1f2937] border border-[#2f3b4a] hover:border-sky-400 text-zinc-200 hover:text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-all">
+                    <svg class="w-4 h-4 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+                <a href="#schedule"
+                   class="inline-flex items-center gap-2 bg-ts-orange hover:bg-ts-orangeLight text-white font-display font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 rounded-xl shadow-[0_0_20px_rgba(255,85,0,0.4)] transition-all text-xs sm:text-sm">
+                    <span>Афиша</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO-СЕКЦИЯ ======================== -->
+    <section id="top" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <!-- Фоновые спидлайны и спираль Конохи -->
+        <div class="absolute inset-0 speed-lines opacity-70 pointer-events-none"></div>
+        <svg class="absolute top-24 left-6 w-44 h-44 text-ts-orange/12 pointer-events-none animate-spin-slow hidden lg:block" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+            <path d="M50 50 m -4 0 a 4 4 0 1 0 8 0 a 8 8 0 1 0 -16 0 a 12 12 0 1 0 24 0 a 16 16 0 1 0 -32 0 a 20 20 0 1 0 40 0 a 24 24 0 1 0 -48 0"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Левая колонка: Заголовок и кнопки -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ts-card border border-ts-orange/50 text-ts-orange font-bold text-xs uppercase tracking-[0.2em] mb-6">
+                        <span class="w-2 h-2 rounded-full bg-ts-orange animate-ping"></span>
+                        Февраль • Тур по городам
+                    </div>
+
+                    <div class="mb-4">
+                        <span class="logo-timeskip text-5xl sm:text-6xl lg:text-7xl leading-none inline-block animate-pulse-glow">Таймскип</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.98] text-white mb-6">
+                        Комики <span class="text-ts-orange">обсуждают</span><br>тайтл
+                    </h1>
+
+                    <p class="text-zinc-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Живое шоу по вселенным <strong class="text-ts-orange">«Наруто»</strong> и <strong class="text-ts-gold">«Ван-Пис»</strong>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#schedule"
+                           class="inline-flex items-center justify-center gap-3 bg-ts-orange hover:bg-ts-orangeLight text-white font-display font-bold uppercase tracking-wider px-8 py-4 rounded-xl text-lg shadow-[0_0_24px_rgba(255,85,0,0.45)] transition-all hover:scale-[1.02]">
+                            <span>Выбрать город</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                        </a>
+                        <a href="https://t.me/timeskipkz" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-3 bg-ts-card hover:bg-zinc-900 border-2 border-ts-border hover:border-sky-400 text-white font-display font-bold uppercase tracking-wider px-8 py-4 rounded-xl text-lg transition-all">
+                            <svg class="w-5 h-5 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Наш Telegram</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Стилизованная карточка-постер с двумя фото БЕЗ надписей «Ведущий 1 / 2» -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-xl aspect-[4/3] sm:aspect-[5/4] rounded-3xl bg-gradient-to-br from-[#2a1204] via-[#121216] to-[#1f1904] border-2 border-ts-orange/60 overflow-hidden shadow-[12px_12px_0px_#000000]">
+                        <!-- Сетка в стиле Wanted и манга-точки -->
+                        <div class="absolute inset-0 wanted-border opacity-50 pointer-events-none"></div>
+                        <div class="absolute inset-0 halftone opacity-60 pointer-events-none"></div>
+
+                        <!-- Оранжевая и жёлтая засветка позади фото -->
+                        <div class="absolute -left-10 bottom-0 w-72 h-72 rounded-full bg-ts-orange/30 blur-3xl pointer-events-none"></div>
+                        <div class="absolute -right-10 bottom-0 w-72 h-72 rounded-full bg-ts-gold/25 blur-3xl pointer-events-none"></div>
+
+                        <!-- Спираль Конохи (левый верх) и декоративный элемент (правый низ) -->
+                        <svg class="absolute -top-8 -left-8 w-44 h-44 text-ts-orange/25 animate-spin-slow pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+                            <path d="M50 50 m -4 0 a 4 4 0 1 0 8 0 a 8 8 0 1 0 -16 0 a 12 12 0 1 0 24 0 a 16 16 0 1 0 -32 0 a 20 20 0 1 0 40 0 a 24 24 0 1 0 -48 0"/>
+                        </svg>
+                        <div class="absolute top-3 left-1/2 -translate-x-1/2 text-[10px] font-display tracking-[0.45em] text-ts-gold/30 uppercase pointer-events-none select-none">
+                            WANTED • LIVE
+                        </div>
+
+                        <!-- Два стилизованных контейнера для фото (без текста поверх фото!) -->
+                        <div class="absolute inset-x-0 bottom-0 top-10 flex items-end justify-center px-2 sm:px-4">
+                            <!-- Левое фото -->
+                            <div class="relative w-1/2 h-full flex items-end justify-center z-10">
+                                <div class="w-[92%] h-[92%] rounded-t-2xl border-t-2 border-l-2 border-r-2 border-ts-orange/50 bg-gradient-to-t from-ts-orange/20 via-ts-orange/5 to-transparent flex items-end justify-center overflow-hidden">
+                                    <img
+                                        src="photo1.png"
+                                        alt=""
+                                        class="w-full h-full object-contain object-bottom host-photo-left"
+                                        onerror="this.src='Firefly_RemoveBackground.jpg'"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Правое фото -->
+                            <div class="relative w-1/2 h-full flex items-end justify-center z-20 -ml-4">
+                                <div class="w-[92%] h-[92%] rounded-t-2xl border-t-2 border-l-2 border-r-2 border-ts-gold/50 bg-gradient-to-t from-ts-gold/20 via-ts-gold/5 to-transparent flex items-end justify-center overflow-hidden">
+                                    <img
+                                        src="photo2.png"
+                                        alt=""
+                                        class="w-full h-full object-contain object-bottom host-photo-right"
+                                        onerror="this.src='image_ae7e738b.png'"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Нижний градиент для чистого края -->
+                        <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/60 to-transparent z-30 pointer-events-none"></div>
+
+                        <!-- Бейджи сверху: слева НАРУТО, справа ВАН-ПИС -->
+                        <div class="absolute top-4 left-4 z-30 bg-ts-orange text-white font-display font-bold uppercase text-xs sm:text-sm px-3.5 py-1.5 rounded-lg border-2 border-black shadow-[3px_3px_0px_#000] -rotate-3">
+                            🍥 НАРУТО
+                        </div>
+                        <div class="absolute top-4 right-4 z-30 bg-ts-gold text-black font-display font-bold uppercase text-xs sm:text-sm px-3.5 py-1.5 rounded-lg border-2 border-black shadow-[3px_3px_0px_#000] rotate-3">
+                            🏴‍☠️ ВАН-ПИС
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== АФИША / РАСПИСАНИЕ ======================== -->
+    <section id="schedule" class="py-16 lg:py-24 relative bg-[#0e0e12] border-y border-ts-border">
+        <!-- Декоративная спираль справа -->
+        <svg class="absolute bottom-8 right-6 w-52 h-52 text-ts-gold/10 pointer-events-none hidden lg:block" viewBox="0 0 120 120" fill="currentColor">
+            <ellipse cx="60" cy="70" rx="52" ry="14"/>
+            <path d="M28 66 C28 35, 92 35, 92 66 Z"/>
+            <rect x="27" y="57" width="66" height="8" rx="2" fill="#dc2626" opacity="0.65"/>
+        </svg>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-ts-orange font-bold uppercase tracking-[0.25em] text-xs">Расписание</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight text-white mt-1">
+                        Афиша городов
+                    </h2>
+                </div>
+
+                <!-- Сноска про Telegram -->
+                <a href="https://t.me/timeskipkz" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300 hover:text-white bg-ts-card border border-ts-border hover:border-sky-400/70 px-4 py-2.5 rounded-xl transition-all max-w-md">
+                    <svg class="w-4 h-4 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>О старте продаж билетов обязательно сообщим в нашем Telegram</span>
+                </a>
+            </div>
+
+            <!-- Фильтр по городам -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6" id="city-filters">
+                <!-- Кнопки рендерятся через JS -->
+            </div>
+
+            <!-- Список сеансов -->
+            <div id="concerts-list" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- ======================== ПОДВАЛ ======================== -->
+    <footer class="bg-[#070709] border-t border-ts-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-center sm:text-left">
+                <span class="logo-timeskip text-3xl leading-none">Таймскип</span>
+                <span class="text-xs text-zinc-500 uppercase tracking-wider">Комики обсуждают тайтл</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://t.me/timeskipkz" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ts-card border border-ts-border hover:border-sky-400 text-sm font-semibold text-zinc-200 hover:text-white transition-all">
+                    <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </a>
+                <a href="#top" class="p-2.5 rounded-xl bg-ts-orange/15 border border-ts-orange/40 text-ts-orange hover:bg-ts-orange hover:text-white transition-colors" aria-label="Наверх">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== ДАННЫЕ И ЛОГИКА ======================== -->
+    <script>
+        const TELEGRAM_URL = 'https://t.me/timeskipkz';
+
+        /**
+         * Массив концертов — здесь удобно менять ссылки, время и статусы.
+         * status: 'on_sale' (Билеты в продаже) | 'soon' (Скоро в продаже -> ссылка на Telegram)
+         */
+        const CONCERTS = [
+            {
+                id: 1,
+                date: '4 февраля',
+                time: '19:30',
+                city: 'Красноярск',
+                topic: 'Обсуждаем: НАРУТО',
+                topicStyle: 'naruto',
+                extra: '',
+                status: 'on_sale',
+                ticketUrl: 'https://ticketscloud.com/v1/widgets/common?token=eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNmIyYWFlNjU4ZjliZGRlZWI3YTViNDQ1In0.oGJFmETi3D8sX6-qMiMkDIvQZgX_l_TYpt5RDFlS4yo&event=6b2d4f1b5719952727b48f57&s=1&r=1&org=6b2aae658f9bddeeb7a5b445&city=1502026&category=592841f8515e35002dead938&tags=592841f8515e35002dead940%2CStand+up%2C592d7f4dd35286001591bb5e%2CЮмор%2C592e90d7d352860016e476c3%2CШоу+-+программа&lang=ru'
+            },
+            {
+                id: 2,
+                date: '5 февраля',
+                time: '19:30',
+                city: 'Новосибирск',
+                topic: 'Обсуждаем: НАРУТО',
+                topicStyle: 'naruto',
+                extra: '1-й сеанс',
+                status: 'on_sale',
+                ticketUrl: 'https://ticketscloud.com/v1/widgets/common?token=eyJhbGciOiJIUzI1NiIsImlzcyI6InRpY2tldHNjbG91ZC5ydSIsInR5cCI6IkpXVCJ9.eyJwIjoiNmIyYWFlNjU4ZjliZGRlZWI3YTViNDQ1In0.oGJFmETi3D8sX6-qMiMkDIvQZgX_l_TYpt5RDFlS4yo&event=6b2d516d85f707035e41889b&s=1&r=1&org=6b2aae658f9bddeeb7a5b445&city=1496747&category=592841f8515e35002dead938&tags=592841f8515e35002dead940%2CStand+up%2C592d7f4dd35286001591bb5e%2CЮмор%2C592e90d7d352860016e476c3%2CШоу+-+программа&lang=ru'
+            },
+            {
+                id: 3,
+                date: '5 февраля',
+                time: '21:00',
+                city: 'Новосибирск',
+                topic: 'Обсуждаем: ВАН-ПИС',
+                topicStyle: 'onepiece',
+                extra: '2-й сеанс',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            },
+            {
+                id: 4,
+                date: '6 февраля',
+                time: '19:30',
+                city: 'Бишкек',
+                topic: '',
+                topicStyle: 'none',
+                extra: '',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            },
+            {
+                id: 5,
+                date: '6 февраля',
+                time: '21:00',
+                city: 'Бишкек',
+                topic: '',
+                topicStyle: 'none',
+                extra: '',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            },
+            {
+                id: 6,
+                date: '19 февраля',
+                time: '',
+                city: 'Казань',
+                topic: '',
+                topicStyle: 'none',
+                extra: '',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            },
+            {
+                id: 7,
+                date: '20 февраля',
+                time: '',
+                city: 'Санкт-Петербург',
+                topic: '',
+                topicStyle: 'none',
+                extra: '',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            },
+            {
+                id: 8,
+                date: '21 февраля',
+                time: '',
+                city: 'Москва',
+                topic: '',
+                topicStyle: 'none',
+                extra: '',
+                status: 'soon',
+                ticketUrl: TELEGRAM_URL
+            }
+        ];
+
+        const CITIES = ['Все', 'Красноярск', 'Новосибирск', 'Бишкек', 'Казань', 'Санкт-Петербург', 'Москва'];
+
+        const filtersEl = document.getElementById('city-filters');
+        const listEl = document.getElementById('concerts-list');
+        let activeCity = 'Все';
+
+        function renderFilters() {
+            filtersEl.innerHTML = CITIES.map(city => {
+                const isActive = city === activeCity;
+                return `
+                    <button
+                        type="button"
+                        data-city="${city}"
+                        class="whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all border ${
+                            isActive
+                                ? 'bg-ts-orange border-ts-orange text-white shadow-[0_0_16px_rgba(255,85,0,0.4)]'
+                                : 'bg-ts-card border-ts-border text-zinc-300 hover:border-ts-orange/60 hover:text-white'
+                        }"
+                    >${city}</button>
+                `;
+            }).join('');
+
+            filtersEl.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCity = btn.dataset.city;
+                    renderFilters();
+                    renderConcerts();
+                });
+            });
+        }
+
+        function renderConcerts() {
+            const filtered = activeCity === 'Все'
+                ? CONCERTS
+                : CONCERTS.filter(c => c.city === activeCity);
+
+            listEl.innerHTML = filtered.map(item => {
+                const clockBadge = item.time ? `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ts-orange/15 border border-ts-orange/40 text-ts-orange font-bold text-xs tracking-wide">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" stroke-width="2.2"></circle>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 7v5l3 2"></path>
+                        </svg>
+                        ${item.time}
+                    </span>
+                ` : '';
+
+                let topicBadge = '';
+                if (item.topic) {
+                    if (item.topicStyle === 'onepiece') {
+                        topicBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-ts-gold/15 border border-ts-gold/50 text-ts-gold text-xs font-bold uppercase tracking-wider">🏴‍☠️ ${item.topic}</span>`;
+                    } else {
+                        topicBadge = `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-ts-orange/15 border border-ts-orange/50 text-ts-orange text-xs font-bold uppercase tracking-wider">🍥 ${item.topic}</span>`;
+                    }
+                }
+
+                const extraBadge = item.extra
+                    ? `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 text-xs font-bold uppercase tracking-wider">${item.extra}</span>`
+                    : '';
+
+                const actionButton = item.status === 'on_sale'
+                    ? `<a href="${item.ticketUrl}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-2 bg-ts-orange hover:bg-ts-orangeLight text-white font-display font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all shadow-[0_0_18px_rgba(255,85,0,0.35)] w-full md:w-auto text-sm sm:text-base">
+                          <span>Купить билет</span>
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                       </a>`
+                    : `<a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer"
+                          class="inline-flex items-center justify-center gap-2 bg-[#161b22] hover:bg-[#1f2937] border border-ts-border hover:border-sky-400 text-zinc-100 font-display font-bold uppercase tracking-wider px-5 py-3.5 rounded-xl transition-all w-full md:w-auto text-xs sm:text-sm">
+                          <svg class="w-4 h-4 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                          </svg>
+                          <span>Скоро в продаже • Узнать в Telegram</span>
+                       </a>`;
+
+                return `
+                    <div class="manga-card rounded-2xl bg-ts-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                            <!-- Дата и время -->
+                            <div class="min-w-[155px] flex sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-2">
+                                <div class="font-display font-bold text-2xl sm:text-3xl uppercase text-white leading-none">${item.date}</div>
+                                ${clockBadge}
+                            </div>
+
+                            <!-- Город и бейджи -->
+                            <div>
+                                <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-white leading-tight">${item.city}</h3>
+                                ${(topicBadge || extraBadge) ? `<div class="mt-2 flex flex-wrap items-center gap-2">${topicBadge}${extraBadge}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Кнопка -->
+                        <div class="md:shrink-0">
+                            ${actionButton}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        renderFilters();
+        renderConcerts();
+    </script>
+</body>
+</html>
